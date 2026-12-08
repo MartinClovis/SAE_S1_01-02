@@ -1,7 +1,3 @@
-import java.awt.Font;
-import java.io.FileOutputStream;
-import java.io.IOException;
-import java.lang.invoke.VarHandle;
 
 public class R2D2ttsZulu {
     private static final double FMIN = 150.0;
@@ -24,10 +20,12 @@ public class R2D2ttsZulu {
     public static void main(String[] args) {
         double[] bruit = new double[StdAudio.SAMPLE_RATE] ; // durée 1s
         for (int i=0; i<bruit.length ; i++) {
-            bruit[i] = -1 + 2 * Math.random() ;
+            bruit[i] = -1 + 2 * Math.random();
         }
         StdAudio.play(bruit);
         StdAudio.save("bruit.wav", bruit);
+       
+
     }
 
     /**
@@ -37,6 +35,7 @@ public class R2D2ttsZulu {
      * @return le tableau des échantillons du signal audio
      */
     private static double[] sonDuTexte(String texte) {
+        
         throw new RuntimeException() ;
     }
 
@@ -74,7 +73,8 @@ public class R2D2ttsZulu {
      * @return fréquence associée au symbole, 0 si pas prononçable.
      */
     private static double frequence(char symbole) {
-        throw new RuntimeException() ;
+        int position = ALPHABET.indexOf(symbole);
+        return FMIN + position * FREQUENCY_STEP;
     }
 
     /**
