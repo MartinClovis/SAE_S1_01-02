@@ -33,6 +33,7 @@ public class R2D2ttsZulu {
      * @return le tableau des échantillons du signal audio
      */
     private static double[] sonDuTexte(String texte) {
+
         double[] signal = new double[StdAudio.SAMPLE_RATE * dureeDuTexteMs(texte)/1000];
         int pos = 0;
         int pause = StdAudio.SAMPLE_RATE * DUREE_ESPACE_MS /1000;
@@ -60,7 +61,11 @@ public class R2D2ttsZulu {
      * @return le tableau des échantillons du signal audio
      */
     private static double[] sonDuSymbole(char symbole) {
-        throw new RuntimeException() ;
+       int duree = dureeSymboleMs(symbole);
+       if ( symbole == ' '|| PONCTUATION.indexOf(symbole)>=0){
+            return new double[StdAudio.SAMPLE_RATE * duree/1000];
+       }
+       return sinus(frequence(symbole) ,duree);
     }
 
     /**
