@@ -69,7 +69,11 @@ public class R2D2ttsZulu {
      * @return durée en ms
      */
     private static int dureeSymboleMs(char symbole) {
-        throw new RuntimeException() ;
+        if (symbole == ' ') return DUREE_ESPACE_MS;
+        if (PONCTUATION.indexOf(symbole) >= 0) return DUREE_PONCTUATION_MS;
+        if (VOYELLES.indexOf(symbole) >= 0) return DUREE_VOYELLE_MS;
+        if(ALPHABET.indexOf(symbole) >= 0) return DUREE_CONSONNE_CHIFFRE_MS;
+        return 0;
     }
 
     /**
@@ -78,7 +82,12 @@ public class R2D2ttsZulu {
      * @return durée en ms
      */
     private static int dureeDuTexteMs(String texte) {
-        throw new RuntimeException() ;
+        int total = 0;
+        for (char c : texte.toCharArray()){
+        int d = dureeSymboleMs(c);
+        if (d > 0) total += d + PAUSE_ENTRE_LETTRES_MS;
+        }
+        return total + DUREE_SILENCE_FINAL_MS;
     }
 
     /**
