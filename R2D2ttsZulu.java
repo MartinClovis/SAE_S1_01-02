@@ -84,7 +84,12 @@ public class R2D2ttsZulu {
      * @return tableau des échantillons
      */
     private static double[] sinus(double frequence, int dureeMs) {
-        throw new RuntimeException() ;
+        int n = StdAudio.SAMPLE_RATE * dureeMs / 1000;
+        double[] sin = new double[n];
+        for (int i = 0 ; i<n ; i++){
+            sin[i] = Math.sin(2*Math.PI*frequence *i / StdAudio.SAMPLE_RATE);
+        } 
+        return sin;
     }
 
     /*************************************
