@@ -18,12 +18,22 @@ public class R2D2ttsZulu {
 
     
     public static void main(String[] args) {
-        double[] bruit = new double[StdAudio.SAMPLE_RATE] ; // durée 1s
-        for (int i=0; i<bruit.length ; i++) {
-            bruit[i] = -1 + 2 * Math.random();
+
+        if (args.length == 0) {
+            System.out.println("commande fausse il faut faire :\n------------------------------------------\n==> java R2D2ttsZulu {texte a lire} {nomfichier}\n------------------------------------------\nle nom de fichier n'est pas obligatiore");
+            return;
         }
+        String nom;
+        if(args.length == 1){
+            nom = "bruit.wav";
+        } else {
+            nom = args[1]+".wav";
+        }
+
+        double[] bruit = sonDuTexte(args[0]);
+
         StdAudio.play(bruit);
-        StdAudio.save("bruit.wav", bruit);
+        StdAudio.save(nom, bruit);
     }
 
     /**
@@ -36,7 +46,7 @@ public class R2D2ttsZulu {
 
         double[] signal = new double[StdAudio.SAMPLE_RATE * dureeDuTexteMs(texte)/1000];
         int pos = 0;
-        int pause = StdAudio.SAMPLE_RATE * DUREE_ESPACE_MS /1000;
+        int pause = StdAudio.SAMPLE_RATE * PAUSE_ENTRE_LETTRES_MS /1000;
 
         for( int i = 0 ; i<texte.length();i++){
             char c = texte.charAt(i);
@@ -68,7 +78,7 @@ public class R2D2ttsZulu {
        return sinus(frequence(symbole) ,duree);
     }
 
-    /**
+   /**
      * Calcule la durée audio du symbole en paramètre
      * @param symbole
      * @return durée en ms
@@ -103,7 +113,7 @@ public class R2D2ttsZulu {
      */
     private static double frequence(char symbole) {
         int position = ALPHABET.indexOf(symbole);
-        if(position > 0 ) return 0;
+        if(position < 0 ) return 0;
         return FMIN + position * FREQUENCY_STEP;
     }
 
