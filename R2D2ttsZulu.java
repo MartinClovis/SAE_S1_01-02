@@ -24,8 +24,6 @@ public class R2D2ttsZulu {
         }
         StdAudio.play(bruit);
         StdAudio.save("bruit.wav", bruit);
-       
-
     }
 
     /**
@@ -35,8 +33,25 @@ public class R2D2ttsZulu {
      * @return le tableau des échantillons du signal audio
      */
     private static double[] sonDuTexte(String texte) {
+        double[] signal = new double[StdAudio.SAMPLE_RATE * dureeDuTexteMs(texte)/1000];
+        int pos = 0;
+        int pause = StdAudio.SAMPLE_RATE * DUREE_ESPACE_MS /1000;
+
+        for( int i = 0 ; i<texte.length();i++){
+            char c = texte.charAt(i);
+            if(dureeSymboleMs(c) == 0) continue;
+            
+            double[] s = sonDuSymbole(c);
+            for (int j = 0; j < s.length; j++) {
+                signal[pos + j] = s[j];
+            }
+            
+            pos += s.length + pause;
         
-        throw new RuntimeException() ;
+        }
+
+        return signal;
+        
     }
 
     /**
@@ -74,6 +89,7 @@ public class R2D2ttsZulu {
      */
     private static double frequence(char symbole) {
         int position = ALPHABET.indexOf(symbole);
+        if(position > 0 ) return 0;
         return FMIN + position * FREQUENCY_STEP;
     }
 
