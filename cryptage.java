@@ -63,7 +63,7 @@ public class cryptage {
      * @param symbole
      * @return durée en ms
      */
-    private int dureeSymboleMs(char symbole) {
+    public int dureeSymboleMs(char symbole) {
         if (symbole == ' ') return DUREE_ESPACE_MS;
         if (PONCTUATION.indexOf(symbole) >= 0) return DUREE_PONCTUATION_MS;
         if (VOYELLES.indexOf(symbole) >= 0) return DUREE_VOYELLE_MS;

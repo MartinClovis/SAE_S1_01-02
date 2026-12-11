@@ -2,6 +2,17 @@ import java.util.Arrays;
 
 public class R2D2ttsZulu {
    
+
+    private static final String ROBOT_FERME = "R2D2/robot_1_transparent.png";
+    private static final String ROBOT_OUVERT = "R2D2/robot_2_transparent.png";
+    private static final String ROBOT_MECHANT_FERME = "R2D2/robot_3_transparent.png";
+    private static final String ROBOT_MECHANT_OUVERT = "R2D2/robot_4_transparent.png";
+    
+    private static final String PONCTUATION = ",;:.?!" ;
+
+   
+    private static final int PAUSE_ENTRE_LETTRES_MS = 5;
+  
  
     public static void main(String[] args) {
 
@@ -29,7 +40,7 @@ public class R2D2ttsZulu {
             
             double[] bruit = cr.sonDuTexte(args[1]);
 
-            StdAudio.play(bruit);
+          
             StdAudio.save(nom, bruit);
             animation(args[1], bruit);
         }if(args[0].equals("decryptage")){
@@ -49,6 +60,8 @@ public class R2D2ttsZulu {
 
     public static void animation(String texte, double[] signal) {
         StdDraw.enableDoubleBuffering();
+        cryptage cr = new cryptage();
+
 
         int position = 0;
         int pause = StdAudio.SAMPLE_RATE * PAUSE_ENTRE_LETTRES_MS / 1000;
@@ -58,7 +71,7 @@ public class R2D2ttsZulu {
 
 for (int i = 0; i < texte.length(); i++) {
     char c = texte.charAt(i);
-    int duree = dureeSymboleMs(c);
+    int duree = cr.dureeSymboleMs(c);
     if (duree == 0) continue;
 
     boolean nouvelleBouche = c != ' ' && PONCTUATION.indexOf(c) < 0;
