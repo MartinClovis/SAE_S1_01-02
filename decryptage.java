@@ -8,8 +8,6 @@ public class decryptage {
     private static final int DUREE_ESPACE_MS = 50;
     private static final int DUREE_PONCTUATION_MS = 150;
     private static final int DUREE_SILENCE_FINAL_MS = 200;
-
-   
     private static final double SEUIL = 0.001;
 
     /** Vrai si les 'len' échantillons à partir de 'debut' sont (quasi) nuls */
