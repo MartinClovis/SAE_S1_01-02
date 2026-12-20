@@ -2,6 +2,7 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Paths;
+import java.io.FileWriter;
 
 public class R2D2ttsZulu {
 
@@ -16,13 +17,16 @@ public class R2D2ttsZulu {
             System.out.println("------------------------------------------:");
             System.out.println("==> java R2D2ttsZulu.java {cryptage} {texte a lire} {nomfichier}");
             System.out.println("==> java R2D2ttsZulu.java {cryptage} {fichier.txt} {nomfichier}");
-            System.out.println("==> java R2D2ttsZulu.java {decryptage} {fichier.wav}");
+            System.out.println("==> java R2D2ttsZulu.java {decryptage} {fichier.wav} {nom voulue pour le fichier de sortie}" );
             System.out.println("------------------------------------------");
             System.out.println("pour crypter le nom de fichier n'est pas obligatiore");
+            System.out.println("pour decrypter le nom de sortie du fichier n'est pas obligatiore");
+            
             return;
         }
 
         String nom;
+        String fichier;
 
         if(args[0].equals("cryptage")){
             if(args.length == 2){
@@ -42,9 +46,25 @@ public class R2D2ttsZulu {
             StdAudio.save(nom, bruit);
             a.animation(texte, bruit);
         }if(args[0].equals("decryptage")){
+            if(args.length == 2){
+            fichier = "bruit.txt";
+            } else {
+                fichier = args[2]+".txt";
+            }
+
+
+            
+
             double[] signal = StdAudio.read(args[1]);
             a.animation(args[1],signal);
             System.out.println(d.texteDuSon(signal));
+            // pour ecrire la réponse dans un fichier texte
+            try (FileWriter writer = new FileWriter(fichier)) {
+                writer.write(d.texteDuSon(signal));
+                System.out.println("Valeur écrite dans " + fichier);
+            } catch (IOException e) {
+                System.out.println("Erreur : " + e.getMessage());
+            }
         }       
     }
 
@@ -65,6 +85,9 @@ public class R2D2ttsZulu {
      *************************************/
 
     // Vous définirez ici les méthodes nécessaires pour l'animation de R2D2   
-
+    
+    // nous l'avons fait dans le fichier animation.java car le code est plus facile a lire quand il est fait en objet
+    // et c'est plus facile de s'y retrouver que d'avoir beaucoup de fonction dans un seul fichier main
+    // il en vas de meme pour le cryptage et decryptage qui ont chaqu'un leur fichier
 
 }
