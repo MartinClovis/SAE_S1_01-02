@@ -22,7 +22,7 @@ public class decryptage {
         /** Retrouve le texte à partir du signal */
     public String texteDuSon(double[] s) {
         StringBuilder sb = new StringBuilder();
-        int minSilence = StdAudio.SAMPLE_RATE * 2 / 1000;   // 2 ms
+        int minSilence = StdAudio.SAMPLE_RATE * 2 / 1000; 
         int i = 0;
         while (i < s.length) {
             int j = i;
@@ -48,7 +48,7 @@ public class decryptage {
         double meilleurScore = -1;
             for (int c = 0; c < ALPHABET.length(); c++) {
                 char symbole = ALPHABET.charAt(c);
-                if (PONCTUATION.indexOf(symbole) >= 0) continue;  // jamais émis comme son
+                if (PONCTUATION.indexOf(symbole) >= 0) continue; 
                 double f = cr.frequence(symbole);
                 double score = 0;
                 for (int k = 0; k < fin - debut; k++) {
