@@ -1,13 +1,13 @@
 public class cryptage {
 
 
-    private static final double FMIN = 150.0;
+   private static final double FMIN = 150.0;
     private static final double FMAX = 3000.0;
-    private static final String ALPHABET = "AÀBCÇDEÉÈFGHIJKLMNOPQRSTUVWXYZaàâbcçdeéèêëfgh'" +
-            "iîïjklmnoôöpqrstuùvwxyz0123456789.;?";
-    private static final double FREQUENCY_STEP = (FMAX - FMIN) / ALPHABET.length();
     private static final String VOYELLES = "AÀEÉÈIOUYaàâeéèiîïoôuùy";
     private static final String PONCTUATION = ",;:.?!" ;
+    private static final String CONSONNES_CHIFFRES = "BCÇDFGHJKLMNPQRSTVWXYZbcçdfgh'jklmnopqrstvwxyz0123456789" ;
+    public static final String ALPHABET = CONSONNES_CHIFFRES + VOYELLES;
+    private static final double FREQUENCY_STEP = (FMAX - FMIN) / ALPHABET.length();
 
     private static final int DUREE_VOYELLE_MS = 100;
     private static final int DUREE_CONSONNE_CHIFFRE_MS = 50;

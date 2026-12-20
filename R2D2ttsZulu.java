@@ -43,9 +43,9 @@ public class R2D2ttsZulu {
 
             double[] bruit = cr.sonDuTexte(texte);
 
-            StdAudio.save("audio/"+nom, bruit);
+            StdAudio.save(nom, bruit);
             a.animation(texte, bruit);
-        }if(args[0].equals("decryptage")){
+            }if(args[0].equals("decryptage")){
             if(args.length == 2){
             fichier = "texte/"+ "bruit.txt";
             } else {
@@ -59,7 +59,7 @@ public class R2D2ttsZulu {
             a.animation(args[1],signal);
             System.out.println(d.texteDuSon(signal));
             // pour ecrire la réponse dans un fichier texte
-            try (FileWriter writer = new FileWriter("texte/"+fichier)) {
+            try (FileWriter writer = new FileWriter(fichier)) {
                 writer.write(d.texteDuSon(signal));
                 System.out.println("Valeur écrite dans " + fichier+" dans le dossier texte");
             } catch (IOException e) {

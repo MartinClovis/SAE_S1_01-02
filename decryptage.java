@@ -1,7 +1,6 @@
 public class decryptage {
     
-    private static final String ALPHABET = "AÀBCÇDEÉÈFGHIJKLMNOPQRSTUVWXYZaàâbcçdeéèêëfgh'" +
-            "iîïjklmnoôöpqrstuùvwxyz0123456789.;?";
+   
     private static final String PONCTUATION = ",;:.?!" ;
 
     private static final int PAUSE_ENTRE_LETTRES_MS = 5;
@@ -46,8 +45,8 @@ public class decryptage {
         cryptage cr = new cryptage();
         char meilleur = '?';
         double meilleurScore = -1;
-            for (int c = 0; c < ALPHABET.length(); c++) {
-                char symbole = ALPHABET.charAt(c);
+            for (int c = 0; c < cryptage.ALPHABET.length(); c++) {
+                char symbole = cryptage.ALPHABET.charAt(c);
                 if (PONCTUATION.indexOf(symbole) >= 0) continue; 
                 double f = cr.frequence(symbole);
                 double score = 0;
