@@ -16,8 +16,8 @@ public class R2D2ttsZulu {
             System.out.println("commande fausse il faut faire :");
             System.out.println("------------------------------------------:");
             System.out.println("==> java R2D2ttsZulu.java {cryptage} {texte a lire} {nomfichier}");
-            System.out.println("==> java R2D2ttsZulu.java {cryptage} {fichier.txt} {nomfichier}");
-            System.out.println("==> java R2D2ttsZulu.java {decryptage} {fichier.wav} {nom voulue pour le fichier de sortie}" );
+            System.out.println("==> java R2D2ttsZulu.java {cryptage} {fichier} {nomfichier}");
+            System.out.println("==> java R2D2ttsZulu.java {decryptage} {fichier} {nom voulue pour le fichier de sortie}" );
             System.out.println("------------------------------------------");
             System.out.println("pour crypter le nom de fichier n'est pas obligatiore");
             System.out.println("pour decrypter le nom de sortie du fichier n'est pas obligatiore");
@@ -53,7 +53,7 @@ public class R2D2ttsZulu {
             }
 
 
-            double[] signal = StdAudio.read("audio/" + args[1]);
+            double[] signal = StdAudio.read("audio/" + args[1]+".wav");
             String texteDechiffre = d.texteDuSon(signal);
             a.animation(texteDechiffre, signal);
             System.out.println(texteDechiffre);
@@ -69,7 +69,7 @@ public class R2D2ttsZulu {
 
     private static String lireFichierTexte(String chemin) {
         try {
-            String contenu = new String(Files.readAllBytes(Paths.get(chemin)), StandardCharsets.UTF_8);
+            String contenu = new String(Files.readAllBytes(Paths.get("texte/" + chemin)), StandardCharsets.UTF_8);
             return contenu.replace("\uFEFF", "")      
                           .replaceAll("[\\r\\n]+", " ")
                           .trim();
