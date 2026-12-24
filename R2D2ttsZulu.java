@@ -53,14 +53,13 @@ public class R2D2ttsZulu {
             }
 
 
-            
-
             double[] signal = StdAudio.read("audio/" + args[1]);
-            a.animation(args[1],signal);
-            System.out.println(d.texteDuSon(signal));
+            String texteDechiffre = d.texteDuSon(signal);
+            a.animation(texteDechiffre, signal);
+            System.out.println(texteDechiffre);
             // pour ecrire la réponse dans un fichier texte
             try (FileWriter writer = new FileWriter(fichier)) {
-                writer.write(d.texteDuSon(signal));
+                writer.write(texteDechiffre);
                 System.out.println("Valeur écrite dans " + fichier+" dans le dossier texte");
             } catch (IOException e) {
                 System.out.println("Erreur : " + e.getMessage());

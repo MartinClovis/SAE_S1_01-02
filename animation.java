@@ -15,41 +15,35 @@ public class animation {
     public void animation(String texte, double[] signal) {
         StdDraw.enableDoubleBuffering();
         cryptage cr = new cryptage();
-
+   
 
         int position = 0;
         int pause = StdAudio.SAMPLE_RATE * PAUSE_ENTRE_LETTRES_MS / 1000;
         boolean boucheOuverte = false;
-        boolean imageAffichee = false;
-        boolean modeMechantAffiche = false;
 
         for (int i = 0; i < texte.length(); i++) {
             char c = texte.charAt(i);
             int duree = cr.dureeSymboleMs(c);
             if (duree == 0) continue;
-            StdDraw.text(c, duree, texte);
-
+            StdDraw.clear();
             boolean nouvelleBouche = c != ' ' && PONCTUATION.indexOf(c) < 0;
             boolean majuscule = Character.isUpperCase(c);
             boolean mechant = majuscule
                     && ((i > 0 && Character.isUpperCase(texte.charAt(i - 1)))
                     || (i + 1 < texte.length()
                     && Character.isUpperCase(texte.charAt(i + 1))));
-
-            if (!imageAffichee
-                    || nouvelleBouche != boucheOuverte
-                    || mechant != modeMechantAffiche) {
-                if (mechant) {
-                    afficherMechant(nouvelleBouche);
-                } else {
-                    afficherSansSourcils(nouvelleBouche);
-                }
-                StdDraw.show();
-                boucheOuverte = nouvelleBouche;
-                modeMechantAffiche = mechant;
-                imageAffichee = true;
+            
+            if (mechant) {
+                afficherMechant(nouvelleBouche);
+            } else {
+                afficherSansSourcils(nouvelleBouche);
             }
 
+            boucheOuverte = nouvelleBouche;
+          
+            afficherTexte(texte.substring(0, i + 1));
+            StdDraw.show();
+            
             int tailleBloc = StdAudio.SAMPLE_RATE * duree / 1000 + pause;
             int fin = Math.min(position + tailleBloc, signal.length);
             StdAudio.play(Arrays.copyOfRange(signal, position, fin));
@@ -114,10 +108,15 @@ public class animation {
         afficher(bruit ? ROBOT_MECHANT_OUVERT : ROBOT_MECHANT_FERME);
     }
 
-    public static void afficher(String image) {
-        StdDraw.clear();
+    public static void afficher(String image) {    
         StdDraw.picture(0.5, 0.5, image);
         
+    }
+
+    public void afficherTexte(String texte){
+        
+        StdDraw.setPenColor(StdDraw.BLACK);
+        StdDraw.text(0.5, 0.1, texte);
     }
 
 }
