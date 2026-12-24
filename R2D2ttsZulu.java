@@ -55,7 +55,7 @@ public class R2D2ttsZulu {
 
             
 
-            double[] signal = StdAudio.read(args[1]);
+            double[] signal = StdAudio.read("audio/" + args[1]);
             a.animation(args[1],signal);
             System.out.println(d.texteDuSon(signal));
             // pour ecrire la réponse dans un fichier texte

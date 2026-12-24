@@ -27,6 +27,7 @@ public class animation {
             char c = texte.charAt(i);
             int duree = cr.dureeSymboleMs(c);
             if (duree == 0) continue;
+            StdDraw.text(c, duree, texte);
 
             boolean nouvelleBouche = c != ' ' && PONCTUATION.indexOf(c) < 0;
             boolean majuscule = Character.isUpperCase(c);
